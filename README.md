@@ -2,10 +2,6 @@
 
 > Infraestrutura em nuvem para a API veterinária ClyvoLoop: provisionamento de VM no Azure, containerização com Docker e Oracle XE, e deploy automatizado.
 
----
-
-## 📋 Índice
-
 ## 📋 Índice
 
 - [Descrição do Projeto](#-descrição-do-projeto)
