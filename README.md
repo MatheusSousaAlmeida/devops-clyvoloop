@@ -6,9 +6,12 @@
 
 ## 📋 Índice
 
+## 📋 Índice
+
 - [Descrição do Projeto](#-descrição-do-projeto)
 - [Benefícios para o Negócio](#-benefícios-para-o-negócio)
 - [Arquitetura](#-arquitetura)
+- [Repositórios Utilizados](#-repositórios-utilizados)
 - [Rotas da API](#-rotas-da-api)
 - [Instalação — How To](#-instalação--how-to)
 - [Dockerfile](#-dockerfile)
@@ -65,6 +68,19 @@ O container de migrations garante que as tabelas do banco sejam criadas automati
 ## 🏗️ Arquitetura
 
 ![alt text](/Images/image.png)
+---
+
+
+## 📦 Repositórios Utilizados
+
+A entrega de DevOps utiliza dois repositórios:
+
+| Repositório | Descrição | Link |
+|---|---|---|
+| DevOps ClyvoLoop | Repositório de infraestrutura contendo Dockerfile, Docker Compose, script Azure CLI, imagens e documentação da entrega DevOps. | `https://github.com/MatheusSousaAlmeida/devops-clyvoloop/` |
+| ClyvoLoop API | Repositório da aplicação ASP.NET Core 8 utilizada na entrega. Contém o código-fonte da API RESTful, entidades, controllers, Entity Framework Core e migrations. | `https://github.com/GabrielCabralmm/ClyvoLoop-API` |
+
+Durante o processo de implantação na VM Azure, o repositório da API .NET é clonado dentro do diretório `/opt/clyvoloop`, onde são adicionados os arquivos de Docker necessários para executar a solução em containers.
 ---
 
 ## 🔗 Rotas da API
@@ -164,26 +180,6 @@ nano /opt/clyvoloop/Dockerfile
 # Criar o docker-compose.yml
 nano /opt/clyvoloop/docker-compose.yml
 # (colar o conteúdo da seção Docker Compose abaixo)
-
-# Criar o appsettings.Production.json
-nano /opt/clyvoloop/ClyvoLoop/appsettings.Production.json
-# (colar o conteúdo abaixo)
-```
-
-**appsettings.Production.json:**
-```json
-{
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "AllowedHosts": "*",
-  "ConnectionStrings": {
-    "Oracle": "User Id=rm563230;Password=201106;Data Source=oracle:1521/XEPDB1;"
-  }
-}
 ```
 
 ### Passo 6 — Adicionar azureuser ao grupo docker
@@ -395,7 +391,7 @@ devops-clyvoloop/
 │   ├── Dockerfile             ← Build multi-stage da API
 │   └── docker-compose.yml     ← Sobe API + Oracle XE + migrations
 ├── Images/
-│   └── appsettings.Production.json
+│   └── image.png         ← Imagem da arquitetura
 ├── Script/
 │   └── prov-VM.sh        ← Cria a VM, abre portas, instala Docker e Git
 └── README.md
