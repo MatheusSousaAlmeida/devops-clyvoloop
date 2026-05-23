@@ -1,6 +1,6 @@
 # 🐾 ClyvoLoop — DevOps
 
-> Infraestrutura em nuvem para a API veterinária ClyvoLoop: provisionamento de VM no Azure, containerização com Docker e Oracle XE, e deploy automatizado.
+> Infraestrutura em nuvem para a API ClyvoLoop: provisionamento de VM no Azure, containerização com Docker e Oracle XE, e deploy automatizado.
 
 ## 📋 Índice
 
@@ -42,7 +42,7 @@ Este repositório contém todos os recursos necessários para provisionar, confi
 O ambiente é definido como código — qualquer pessoa sobe a solução completa com poucos comandos, sem configuração manual.
 
 ### ⚡ Deploy rápido e padronizado
-O script `setup-azure.sh` automatiza desde a criação da VM até a instalação do Docker e Git, reduzindo o tempo de setup de horas para minutos.
+O script `prov_VM.sh` automatiza desde a criação da VM até a instalação do Docker e Git, reduzindo o tempo do trabalho manual para poucos minutos.
 
 ### 🛡️ Segurança por padrão
 A aplicação roda com um **usuário sem privilégios administrativos** (`appuser`) dentro do container, seguindo o princípio do menor privilégio.
@@ -135,14 +135,14 @@ http://<IP>:8080/swagger
 ### Passo 1 — Clonar este repositório
 
 ```bash
-git clone https://github.com/<seu-usuario>/devops-clyvoloop.git
+git clone https://github.com/MatheusSousaAlmeida/devops-clyvoloop
 cd devops-clyvoloop
 ```
 
 ### Passo 2 — Provisionar a VM no Azure
 
 ```bash
-bash vm/setup-azure.sh
+bash vm/prov_VM.sh
 ```
 
 O script executa em sequência:
@@ -189,7 +189,7 @@ newgrp docker
 
 ```bash
 cd /opt/clyvoloop
-docker compose up --d --build
+docker compose up -d --build
 ```
 
 O Docker irá:
@@ -228,12 +228,6 @@ docker compose down
 
 # Inspecionar volume
 docker volume inspect oracle-data
-```
-
-### Passo 9 — Ao final, deletar a VM
-
-```bash
-az group delete --name rg-clyvoloop --yes
 ```
 
 ---
@@ -359,7 +353,7 @@ networks:
 
 ## ☁️ Script Azure CLI
 
-O script `vm/setup-azure.sh` realiza as 4 tarefas em sequência:
+O script `vm/prov_VM.sh` realiza as 4 tarefas em sequência:
 
 - **Tarefa 1** — Provisiona a VM Linux no Azure (Ubuntu 24.04, Standard_D2s_v3, canadacentral)
 - **Tarefa 2** — Abre as portas necessárias (22, 80, 8080, 1521)
