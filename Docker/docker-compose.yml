@@ -1,0 +1,50 @@
+services:
+
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    container_name: clyvoloop-oracle
+    restart: unless-stopped
+    environment:
+      ORACLE_PASSWORD: Oracle123
+      APP_USER: rm563230
+      APP_USER_PASSWORD: 201106
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    ports:
+      - "1521:1521"
+    networks:
+      - clyvoloop-net
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: clyvoloop-api:latest
+    container_name: clyvoloop-api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Oracle: "User Id=rm563230;Password=201106;Data Source=oracle:1521/XEPDB1;"
+    depends_on:
+      oracle:
+        condition: service_healthy
+    networks:
+      - clyvoloop-net
+
+volumes:
+  oracle-data:
+    name: oracle-data
+    driver: local
+
+networks:
+  clyvoloop-net:
+    driver: bridge
