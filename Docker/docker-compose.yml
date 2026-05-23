@@ -1,5 +1,5 @@
 services:
-
+ 
   oracle:
     image: gvenzl/oracle-xe:21-slim
     container_name: clyvoloop-oracle
@@ -20,7 +20,25 @@ services:
       timeout: 10s
       retries: 10
       start_period: 120s
-
+ 
+  migrations:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src/ClyvoLoop
+    volumes:
+      - .:/src
+    environment:
+      ConnectionStrings__Oracle: "User Id=rm563230;Password=201106;Data Source=oracle:1521/XEPDB1;"
+    command: >
+      bash -c "dotnet tool install --global dotnet-ef &&
+               export PATH=$$PATH:/root/.dotnet/tools &&
+               dotnet restore &&
+               dotnet ef database update"
+    depends_on:
+      oracle:
+        condition: service_healthy
+    networks:
+      - clyvoloop-net
+ 
   api:
     build:
       context: .
@@ -31,20 +49,20 @@ services:
     ports:
       - "8080:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_URLS: http://+:8080
       ConnectionStrings__Oracle: "User Id=rm563230;Password=201106;Data Source=oracle:1521/XEPDB1;"
     depends_on:
-      oracle:
-        condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
     networks:
       - clyvoloop-net
-
+ 
 volumes:
   oracle-data:
     name: oracle-data
     driver: local
-
+ 
 networks:
   clyvoloop-net:
     driver: bridge
