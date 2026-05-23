@@ -6,13 +6,13 @@
 
 - [Descrição do Projeto](#-descrição-do-projeto)
 - [Benefícios para o Negócio](#-benefícios-para-o-negócio)
-- [Arquitetura](#-arquitetura)
+- [Arquitetura](#️-arquitetura)
 - [Repositórios Utilizados](#-repositórios-utilizados)
 - [Rotas da API](#-rotas-da-api)
 - [Instalação — How To](#-instalação--how-to)
 - [Dockerfile](#-dockerfile)
 - [Docker Compose](#-docker-compose)
-- [Script Azure CLI](#-script-azure-cli)
+- [Script Azure CLI](#️-script-azure-cli)
 - [Integrantes](#-integrantes)
 
 ---
